@@ -1,15 +1,15 @@
 # SOLE SOCIETY — Quickeee Engineering Assignment
 
-A responsive, frontend-only sneaker shopping experience built for the Quickeee five-screen engineering assignment.
+A responsive, frontend-only sneaker storefront built with React and Vite for Quickeee's five-screen shopping-flow assignment. The experience covers browsing, product details, bag management, coupon discovery, mock checkout, and order confirmation.
 
 ## Stack
 
 - React 18 + Vite
 - JavaScript (ES modules)
-- CSS (custom responsive design system)
+- Custom responsive CSS
 - Lucide React icons
-- Browser localStorage for cart persistence
-- Mock product/coupon data; no backend or real payment gateway
+- Browser `localStorage` for bag, wishlist, coupon and last-used payment method
+- Local JSON product and coupon data; no backend and no real payment gateway
 
 ## Run locally
 
@@ -20,71 +20,62 @@ npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite (usually `http://localhost:5173`).
-
-Create a production build:
+Open the local URL printed by Vite (usually `http://localhost:5173`). Create and preview a production build with:
 
 ```bash
 npm run build
 npm run preview
 ```
 
-## Five-screen flow
+## The five required screens
 
-1. **Product listing** — 12 products, search, category filters, price/discount sorting, size selection, wishlist and live bag count.
-2. **Bag** — quantity controls, size changes, remove/undo, coupon entry point, MRP/product savings/coupon/delivery/payable breakdown.
-3. **Coupons** — five flat/percentage offers, minimum order eligibility, available/unavailable states, manual code validation and one active coupon.
-4. **Checkout** — editable mock address, UPI/card/net banking/COD, validation, disabled-until-valid Pay button, processing state and double-submit protection.
-5. **Success** — mock order ID, amount, payment method, date/time, item summary, estimated delivery and Continue Shopping reset.
+1. **Product listing** — 12 sneaker products; image, brand, name, Indian-formatted price, MRP and discount; search; category filters; price ascending/descending and discount sorting; size selection; quick add; product detail; wishlist; loading skeleton and empty search state.
+2. **Bag** — product image/details, UK size selector, quantity stepper, remove with undo, move to wishlist, empty state, free-delivery progress, applied-coupon removal and a complete price breakdown (total MRP, product discount, subtotal, coupon discount, delivery and payable amount).
+3. **Coupons** — five flat/percentage coupons, expiry and minimum-spend checks, available/unavailable sections with unlock amount, manual code entry and validation, dynamic best-offer highlight, copy-code action, expandable terms, and one active coupon at a time.
+4. **Checkout** — editable/add-new mock address with validation; UPI with Google Pay/PhonePe/Paytm selection and UPI ID validation; card number grouping, Luhn validation, Visa/Mastercard/RuPay detection, future expiry and CVV/name validation; net-banking quick picks and full list; COD only below ₹5,000; masked demo saved card; delivery-slot picker; remembered payment method; sticky order summary; amount-specific Pay button and simulated processing.
+5. **Success** — animated confirmation, order ID, paid amount, method, date/time, delivery estimate and preference, item summary, print/save receipt, share order and Continue Shopping reset.
 
-## Demo details
+## Demo paths
 
-- UPI: enter any valid-looking ID such as `sameer@okaxis`.
-- Failure path: enter `fail@upi` and press Pay to see the retryable failure toast.
-- Card: use any 16 digits, a future-looking `MM/YY`, 3–4 digit CVV and a name. Do not enter real card details.
-- COD: enabled only when the final payable amount is below ₹5,000.
-- All payment methods are simulated in the browser. No card, UPI or banking details are transmitted or stored.
-- The cart is persisted in localStorage under `sole-society-bag`.
+- **UPI success:** choose any UPI app and enter a valid-looking ID, e.g. `sameer@okaxis`.
+- **UPI failure/retry:** enter `fail@upi`. The app shows a retryable error, leaves the bag intact and keeps Pay available so you can correct the ID and retry.
+- **Card:** use the **USE DEMO SAVED VISA** button. It fills test-only card data (`4242 4242 4242 4242`); do not enter real card details.
+- **COD:** available only when the final payable amount is below ₹5,000.
+- **Coupons:** add products to the bag, open Offers, then apply a listed coupon or enter a code manually. For a quick manual test, try `WELCOME200`, `KICKS15`, `FRESH500`, `MOVE10` or `STREET100` once the minimum order is met.
 
-## Design direction
+All payment methods are simulated in the browser. No real payment gateway is called and no payment credentials are sent to a server. Cart, wishlist, active coupon and last-used payment method are persisted in localStorage. Product and coupon pricing is mock data and must be revalidated server-side in a production commerce app.
 
-SOLE SOCIETY is an editorial sneaker boutique: warm paper tones, charcoal typography, sharp orange accents, oversized Space Grotesk headlines and restrained motion. The product catalogue uses a high-contrast editorial hero and image-led cards; checkout intentionally becomes calmer and more utilitarian to build trust.
+## Design direction and trade-offs
 
-## Trade-offs and next steps
+SOLE SOCIETY is an editorial sneaker boutique rather than a generic admin dashboard: warm paper tones, charcoal typography, orange accents, oversized Space Grotesk headlines, image-led product cards and restrained motion. The catalogue and bag are expressive; checkout becomes quieter and more utilitarian to support trust and readability.
 
-- Product imagery is loaded from Unsplash URLs and therefore requires an internet connection.
-- The saved address is a local mock address and is editable only in the current session.
-- Wishlist state is session-only; bag state persists through refresh.
-- A production version would add inventory checks, server-side pricing/coupon validation, authenticated customer addresses, order persistence, payment-provider integration, analytics and automated tests. Those are intentionally out of scope because this assignment specifies no backend and mocked payments.
+The app intentionally uses local mock data and browser state because the brief prohibits a backend. Address and payment flows are demonstrations only. Product imagery is served from Unsplash and requires an internet connection. The mock address is editable and is not connected to a real address book. Inventory, tax, server-authoritative prices, fraud checks, authentication, real order persistence and payment-provider integration are out of scope.
 
 ## Accessibility and responsive behaviour
 
-- Semantic buttons, labels and form controls with accessible names.
-- Visible keyboard focus styles.
-- Responsive layouts for narrow mobile screens through desktop.
-- Reduced-motion preference respected.
-- Product images have descriptive alt text.
+- Responsive layouts target small mobile screens through desktop widths.
+- Interactive elements are buttons or labelled form controls; payment controls expose selected states.
+- Keyboard focus is visible and inputs have labels or accessible names.
+- Loading, empty, validation, processing, failure and success states are provided.
+- The footer includes **Made with ❤️ by Md Sameer**.
 
-## Suggested Git history
+## Before submitting
 
-Make incremental commits as you work rather than one final dump, for example:
+1. Run `npm install`, `npm run build`, and test the full flow locally at mobile and desktop widths.
+2. Test totals at both sides of the ₹999 free-delivery threshold, coupon minimums/expiry, COD at ₹4,999 and ₹5,000, invalid address/payment fields, UPI failure/retry, and refresh persistence.
+3. Push the project to a **public GitHub repository**. Make meaningful commits as you implement and test each feature; do not squash everything into one unexplained commit.
+4. Deploy the Vite app to Vercel or Netlify. Build command: `npm run build`; output directory: `dist`.
+5. Capture all five screens, ideally at phone and desktop widths, and record a 1–2 minute screen walkthrough from listing through success.
+6. Include the public repository URL, live URL, screenshots and video link when replying to Quickeee.
+
+Suggested commit sequence (use as a guide for your actual work, not as a claim that these commits already exist):
 
 ```bash
-git init
-git add .
-git commit -m "chore: scaffold React and Vite storefront"
-git add .
-git commit -m "feat: build product catalogue and filtering"
-git add .
-git commit -m "feat: add persistent bag and price breakdown"
-git add .
-git commit -m "feat: implement coupons and eligibility"
-git add .
-git commit -m "feat: add checkout validation and mock payment"
-git add .
-git commit -m "feat: add order confirmation and responsive polish"
+git add . && git commit -m "chore: scaffold React and Vite storefront"
+git add . && git commit -m "feat: build catalogue, filters and product details"
+git add . && git commit -m "feat: add persistent bag and wishlist"
+git add . && git commit -m "feat: implement coupon eligibility and best offer"
+git add . && git commit -m "feat: validate checkout and mock payment methods"
+git add . && git commit -m "feat: add order confirmation and receipt actions"
+git add . && git commit -m "docs: document setup and assignment decisions"
 ```
-
-## Deployment
-
-Import the public GitHub repository into Vercel. Framework preset: **Vite**. Build command: `npm run build`. Output directory: `dist`.
