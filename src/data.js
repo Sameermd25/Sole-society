@@ -1,3 +1,7 @@
+// Coupon expiries are relative to today so the demo never goes stale.
+const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const inDays = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return `${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`; };
+
 export const products = [
   { id: 1, brand: "NIKE", name: "Air Max Pulse", category: "Running", price: 7499, mrp: 9999, color: "Sail / Black", sizes: [6,7,8,9,10], tag: "BESTSELLER", image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=900&q=85" },
   { id: 2, brand: "ADIDAS", name: "Forum Low Classic", category: "Lifestyle", price: 5999, mrp: 7999, color: "Cloud White", sizes: [6,7,8,9,10,11], tag: "NEW DROP", image: "https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=900&q=85" },
@@ -32,9 +36,9 @@ export const products = [
 ];
 
 export const coupons = [
-  { code: "WELCOME200", title: "A little welcome gift", description: "Flat ₹200 off your first-style refresh.", min: 1500, type: "flat", value: 200, expiry: "31 Dec 2026" },
-  { code: "KICKS15", title: "Your next pair, 15% off", description: "Get 15% off, up to ₹500.", min: 3000, type: "percent", value: 15, cap: 500, expiry: "28 Dec 2026" },
-  { code: "FRESH500", title: "Big energy. Bigger savings.", description: "Flat ₹500 off on orders above ₹6,000.", min: 6000, type: "flat", value: 500, expiry: "31 Dec 2026" },
-  { code: "MOVE10", title: "Move more, save more", description: "10% off up to ₹300.", min: 2000, type: "percent", value: 10, cap: 300, expiry: "30 Dec 2026" },
-  { code: "STREET100", title: "Street-ready savings", description: "Flat ₹100 off on your order.", min: 999, type: "flat", value: 100, expiry: "25 Dec 2026" }
+  { code: "WELCOME200", title: "A little welcome gift", description: "Flat ₹200 off your first-style refresh.", min: 1500, type: "flat", value: 200, expiry: inDays(90) },
+  { code: "KICKS15", title: "Your next pair, 15% off", description: "Get 15% off, up to ₹500.", min: 3000, type: "percent", value: 15, cap: 500, expiry: inDays(45) },
+  { code: "FRESH500", title: "Big energy. Bigger savings.", description: "Flat ₹500 off on orders above ₹6,000.", min: 6000, type: "flat", value: 500, expiry: inDays(90) },
+  { code: "MOVE10", title: "Move more, save more", description: "10% off up to ₹300.", min: 2000, type: "percent", value: 10, cap: 300, expiry: inDays(60) },
+  { code: "STREET100", title: "Street-ready savings", description: "Flat ₹100 off on your order.", min: 999, type: "flat", value: 100, expiry: inDays(30) }
 ];

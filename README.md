@@ -81,3 +81,16 @@ git add . && git commit -m "feat: validate checkout and mock payment methods"
 git add . && git commit -m "feat: add order confirmation and receipt actions"
 git add . && git commit -m "docs: document setup and assignment decisions"
 ```
+
+## Premium visual update
+
+The catalogue now uses a more editorial sneaker-store type system (Barlow Condensed display headlines, Manrope product/UI text and Space Mono labels), warmer premium neutrals and a restrained burnt-orange accent. Product imagery has a larger, smoother hover zoom with a subtle shadow/lift treatment; keyboard focus receives the same image emphasis. Reduced-motion preferences are respected.
+
+### Run locally
+
+```bash
+npm install
+npm run dev
+```
+
+Create a production build with `npm run build`.
