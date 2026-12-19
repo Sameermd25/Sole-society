@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, BadgeCheck, Check, ChevronDown,
   ChevronRight, CreditCard, Heart, LockKeyhole, Menu, Minus, Plus, Search, ShieldCheck,
@@ -38,6 +38,7 @@ function App() {
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [detailSize, setDetailSize] = useState(null);
   const [toast, setToast] = useState("");
+  const [scrollTick, setScrollTick] = useState(0);
   const [manualCode, setManualCode] = useState("");
   const [couponError, setCouponError] = useState("");
   const [payment, setPayment] = useState(() => localStorage.getItem("sole-society-payment") || "upi");
@@ -91,6 +92,8 @@ function App() {
 
 
   const go = (p, cat) => { setPage(p); if (cat) { setCategory(cat); setCurrentPage(1); } window.scrollTo({ top: 0, behavior: "smooth" }); };
+  const pendingScroll = useRef(false);
+  const goCatalogue = (cat) => { setCategory(cat); setCurrentPage(1); setQuery(""); setPage("shop"); pendingScroll.current = true; setScrollTick(t => t + 1); };
   const toggleTheme = () => setTheme(value => value === "dark" ? "light" : "dark");
   const openProduct = (product) => { setSelectedProduct(product); setDetailSize(product.sizes[2] || product.sizes[0]); go("product"); };
   const toggleWish = (id) => setWishlist(v => v.includes(id) ? v.filter(x => x !== id) : [...v, id]);
@@ -155,6 +158,11 @@ function App() {
   const totalPages = Math.max(1, Math.ceil(visibleProducts.length / pageSize));
   const paginatedProducts = visibleProducts.slice((currentPage - 1) * pageSize, currentPage * pageSize);
   useEffect(() => { setCurrentPage(1); }, [category, query, sort]);
+  useEffect(() => {
+    if (!pendingScroll.current || page !== "shop") return;
+    pendingScroll.current = false;
+    requestAnimationFrame(() => document.getElementById("catalogue")?.scrollIntoView({ behavior: "smooth", block: "start" }));
+  }, [scrollTick, page]);
   useEffect(() => { if (currentPage > totalPages) setCurrentPage(totalPages); }, [currentPage, totalPages]);
 
   const validUpi = /^[a-zA-Z0-9._-]{2,}@[a-zA-Z][a-zA-Z0-9.-]{1,}$/.test(upiId.trim());
@@ -192,7 +200,7 @@ function App() {
 
   return <div className="app-shell">
     <div className="announcement"><span>COMPLIMENTARY DELIVERY ON ORDERS ABOVE ₹999</span><span>CURATED FOR THE CULTURE · EST. 2026</span></div>
-    <Header page={page} count={count} wishlistCount={wishlist.length} go={go} onBag={() => go("bag")} onWishlist={() => go("wishlist")} theme={theme} toggleTheme={toggleTheme}/>
+    <Header page={page} category={category} onNav={goCatalogue} count={count} wishlistCount={wishlist.length} go={go} onBag={() => go("bag")} onWishlist={() => go("wishlist")} theme={theme} toggleTheme={toggleTheme}/>
     <main>
       {page === "shop" && <>
         <section className="hero">
